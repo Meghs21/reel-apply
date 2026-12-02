@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Reel Apply",
+  "version": "0.1.0",
+  "description": "Comments the keyword and follows creators on job reels you queue, then collects the application links they DM you.",
+  "action": { "default_title": "Reel Apply: open dashboard" },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage", "alarms", "notifications", "tabs", "scripting"],
+  "host_permissions": ["https://www.instagram.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["pagehook.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    }
+  ],
+  "icons": { "128": "icon.png" }
+}

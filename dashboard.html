@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Reel Apply</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header>
+    <h1>🎬 Reel Apply</h1>
+    <div class="counts" id="counts"></div>
+  </header>
+
+  <section class="card run">
+    <div class="status">
+      <div id="note">Ready.</div>
+      <small id="sub"></small>
+    </div>
+    <div class="btns">
+      <button id="start" class="primary">▶ Comment &amp; follow all</button>
+      <button id="stop" class="danger" hidden>■ Stop</button>
+      <button id="scan">📥 Get reels from my chat</button>
+      <button id="dms">🔗 Check DMs for links</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Queue</h2>
+    <form id="add" class="add">
+      <input id="addUrls" placeholder="Paste reel links (one or many) to queue them…" />
+      <button type="submit">Add</button>
+    </form>
+    <table>
+      <thead><tr><th>Reel</th><th>Creator</th><th>Comment word</th><th>Status</th><th>Links</th><th></th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p class="empty" id="empty">No reels yet. Use “Get reels from my chat”, the “+ Queue” button on any reel, or paste links above.</p>
+  </section>
+
+  <section class="card" id="tapCard" hidden>
+    <h2>📱 Tap on your phone</h2>
+    <p class="hint">These creators' bots say “tap below”. That button only shows in the Instagram phone app. Open each chat on your phone and tap it; the link they send back is picked up on the next DM check.</p>
+    <ul id="tapList" class="links"></ul>
+  </section>
+
+  <section class="card">
+    <div class="row-head">
+      <h2>Links for Claude</h2>
+      <div>
+        <button id="copy">📋 Copy</button>
+        <button id="export">⬇ Download file</button>
+      </div>
+    </div>
+    <p class="hint">Download this file (or copy it) and tell Claude “apply to the new links”. Claude fills the forms; you tick consent and press Submit.</p>
+    <ul id="linkList" class="links"></ul>
+    <details>
+      <summary>Other links found in DMs (not matched to a queued reel)</summary>
+      <ul id="otherList" class="links"></ul>
+    </details>
+  </section>
+
+  <section class="card">
+    <h2>Settings</h2>
+    <form id="settings" class="settings">
+      <label class="wide"><span>Chat you send reels to (open it on instagram.com and copy the address)</span>
+        <input name="inboxThread" placeholder="https://www.instagram.com/direct/t/1234567890/" /></label>
+      <label><span>Max reels per day</span><input name="dailyCap" type="number" min="1" max="40" /></label>
+      <label><span>Wait between reels (seconds)</span>
+        <span class="pair"><input name="minDelaySec" type="number" min="30" max="900" /> to <input name="maxDelaySec" type="number" min="30" max="1800" /></span></label>
+      <label class="check wide auto"><input name="autoMode" type="checkbox" />
+        <span><b>Auto mode:</b> check the chat every <input name="autoEveryMin" type="number" min="10" max="720" class="mins" /> minutes, comment on every new reel in it (whoever sent it), and collect the links creators DM you</span></label>
+      <label class="check"><input name="alwaysFollow" type="checkbox" /> <span>Follow every creator</span></label>
+      <label class="check"><input name="autoDmKeyword" type="checkbox" /> <span>DM the keyword to bots that say “tap below” (once per chat)</span></label>
+      <label><span>Comment when the caption names no word</span><input name="fallbackKeyword" placeholder="🔥" /></label>
+      <button type="submit" class="primary">Save settings</button>
+      <span id="saved" class="hint"></span>
+    </form>
+    <p class="hint warn">⚠️ Automatic commenting and following is against Instagram's rules. Keep the daily limit low. The run stops by itself if Instagram shows “action blocked”.</p>
+  </section>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
